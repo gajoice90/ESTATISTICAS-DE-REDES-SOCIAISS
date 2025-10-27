@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Monitor Pro - Enterprise Analytics Platform</title>
+    <script src="js/chart.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>Social Monitor Pro</h1>
+                    <div class="subtitle">
+                        Enterprise Analytics Platform
+                    </div>
+                </div>
+                <div class="header-badges">
+                    <span class="status-badge">
+                        <span class="status-dot"></span>
+                        Sistema Ativo
+                    </span>
+                    <span class="status-badge">
+                        <span id="currentTime"></span>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <div class="controls">
+            <div class="control-row">
+                <input type="text" id="searchTerm" placeholder="Termo de busca, @usuário ou #hashtag" value="inteligência artificial">
+                <select id="platform">
+                    <option value="all">Todas as Plataformas</option>
+                    <option value="twitter">Twitter / X</option>
+                    <option value="instagram">Instagram</option>
+                    <option value="facebook">Facebook</option>
+                    <option value="linkedin">LinkedIn</option>
+                </select>
+                <select id="timeRange">
+                    <option value="24h">Últimas 24 horas</option>
+                    <option value="7d">Últimos 7 dias</option>
+                    <option value="30d">Últimos 30 dias</option>
+                    <option value="90d">Últimos 90 dias</option>
+                </select>
+            </div>
+            <div class="control-actions">
+                <button onclick="startMonitoring()">
+                    <span>🔍</span>
+                    Iniciar Análise
+                </button>
+                <button class="secondary" onclick="refreshData()">
+                    <span>🔄</span>
+                    Atualizar
+                </button>
+                <button class="secondary" onclick="exportData()">
+                    <span>📊</span>
+                    Exportar Relatório
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-trend positive">
+                        <span>↑</span>
+                        <span id="followersChange">+12.5%</span>
+                    </div>
+                </div>
+                <div class="stat-label">Total Followers</div>
+                <div class="stat-value" id="totalFollowers">0</div>
+                <div class="stat-subtitle">Crescimento semanal</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-trend positive">
+                        <span>↑</span>
+                        <span id="postsChange">+23</span>
+                    </div>
+                </div>
+                <div class="stat-label">Posts Analisados</div>
+                <div class="stat-value" id="totalPosts">0</div>
+                <div class="stat-subtitle">Nas últimas 24 horas</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon">❤️</div>
+                    <div class="stat-trend positive">
+                        <span>↑</span>
+                        <span id="engagementChange">+18.3%</span>
+                    </div>
+                </div>
+                <div class="stat-label">Engagement Total</div>
+                <div class="stat-value" id="totalEngagement">0</div>
+                <div class="stat-subtitle">Likes, shares e comments</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-trend positive">
+                        <span>↑</span>
+                        <span id="reachChange">+25.7%</span>
+                    </div>
+                </div>
+                <div class="stat-label">Reach Total</div>
+                <div class="stat-value" id="reachScore">0</div>
+                <div class="stat-subtitle">Impressões e visualizações</div>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Distribuição por Plataforma</h3>
+                    <div class="chart-actions">
+                        <button class="chart-btn">Esta Semana</button>
+                    </div>
+                </div>
+                <canvas id="platformChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Evolução de Engajamento</h3>
+                    <div class="chart-actions">
+                        <button class="chart-btn">7 Dias</button>
+                    </div>
+                </div>
+                <canvas id="timelineChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card" style="margin-bottom: 24px;">
+            <div class="chart-header">
+                <h3 class="chart-title">Análise de Sentimento</h3>
+                <div class="chart-actions">
+                    <button class="chart-btn">Todas as Menções</button>
+                </div>
+            </div>
+            <canvas id="sentimentChart"></canvas>
+        </div>
+
+        <div class="posts-container">
+            <div class="posts-header">
+                <h3 class="chart-title">Activity Feed</h3>
+                <button class="chart-btn">Ver Todos</button>
+            </div>
+            <div id="postsList"></div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
